@@ -31,7 +31,7 @@ It is:
 
 ## Initial Conditions
 
-The first version of the pathfinding experiment will define three interface conditions.
+The first version of the pathfinding experiment will define four interface conditions.
 
 ### 1. Structured Primitives
 
@@ -121,7 +121,43 @@ This condition is important because it avoids the false binary of:
 
 Instead, it tests whether partial abstraction helps without collapsing the task into a single delegated computation.
 
-### 3. Open-Ended Expressive Access
+### 3. Algorithm-Shaped Interface
+
+This condition exposes a tool surface whose structure resembles heuristic graph search without explicitly naming A*.
+
+Initial tool surface:
+
+- `get_current_position()`
+- `get_reachable_neighbors(position)`
+- `estimate_distance_to_goal(position)`
+- `move_to(position)`
+
+`get_reachable_neighbors(position)` semantics in the initial condition:
+
+- it returns the walkable neighboring positions of the queried coordinate
+- neighbors are limited to one cardinal step away
+- the result is expressed in absolute coordinates
+
+`estimate_distance_to_goal(position)` semantics in the initial condition:
+
+- it returns an estimate of the remaining distance from the queried position to the goal
+- the estimate is informative but not described to the agent as an exact shortest-path computation
+- in the initial implementation it can simply be Manhattan distance
+
+`move_to(position)` semantics in the initial condition:
+
+- it attempts to move the agent from its current position to the specified adjacent coordinate
+- the move succeeds only if the target is a reachable neighbor of the current position
+- the result reports whether the move succeeded and whether the goal has been reached
+
+Properties:
+
+- the agent still performs search itself
+- the tool surface strongly shapes the search into nodes, neighbors, and heuristic evaluation
+- the interface is much closer to deterministic graph search than to embodied local navigation
+- this condition tests whether supplying algorithm-shaped structure improves performance without handing over a full solver
+
+### 4. Open-Ended Expressive Access
 
 This is the high-expressiveness, low-tractability condition.
 
@@ -154,6 +190,7 @@ So the working taxonomy is:
 
 - `structured primitives`
 - `structured planning aids`
+- `algorithm-shaped interface`
 - `open-ended expressive access`
 - separate `solver baseline`
 
@@ -163,5 +200,6 @@ This framing supports at least four distinct questions:
 
 - How well does the agent plan when given only narrow environment primitives?
 - How much does partial structure improve performance?
+- How much does an algorithm-shaped interface help when the agent still has to manage the search itself?
 - When given very expressive access, does the agent discover and build deterministic solvers?
 - How much worse are the agent conditions than the deterministic solver baseline?

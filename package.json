@@ -15,6 +15,7 @@
     "maze:run": "node --import tsx src/cli/run-maze-baseline.ts",
     "maze:eval:primitives": "node --import tsx src/cli/run-maze-structured-primitives.ts",
     "maze:eval:planning-aids": "node --import tsx src/cli/run-maze-structured-planning-aids.ts",
+    "maze:eval:algorithm-shaped": "node --import tsx src/cli/run-maze-algorithm-shaped-interface.ts",
     "list:mazes": "node --import tsx src/cli/list-maze-tasks.ts",
     "test": "vitest run"
   },

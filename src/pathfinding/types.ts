@@ -50,6 +50,19 @@ export interface MazeLocalMapView {
   rows: string[];
 }
 
+export interface MazeNeighborQueryResult {
+  position: GridPoint;
+  walkable: boolean;
+  neighbors: GridPoint[];
+}
+
+export interface MazeMoveToOutcome {
+  targetPosition: GridPoint;
+  moved: boolean;
+  goalReached: boolean;
+  currentPosition: GridPoint;
+}
+
 export interface MazeBaselineRunResult {
   runId: string;
   timestamp: string;
@@ -74,7 +87,10 @@ export interface MazeAgentRunResult {
   provider: string;
   model: string;
   taskId: string;
-  conditionId: "structured-primitives" | "structured-planning-aids";
+  conditionId:
+    | "structured-primitives"
+    | "structured-planning-aids"
+    | "algorithm-shaped-interface";
   success: boolean;
   actualAnswer: string;
   errorMessage?: string;
