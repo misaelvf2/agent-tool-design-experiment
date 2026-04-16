@@ -18,6 +18,7 @@ This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mo
 
    ```bash
    npm run list:tasks
+   npm run list:mazes
    ```
 
 4. Run the initial toy experiment:
@@ -28,6 +29,30 @@ This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mo
    ```
 
 Each run writes a JSON artifact to `results/runs/`.
+
+## Pathfinding Baseline
+
+The repo also includes a parallel pathfinding track centered on 2D mazes. This is separate from the current agent harness and starts with a deterministic A* baseline plus visualization artifacts.
+
+Run the starter maze baseline:
+
+```bash
+npm run maze:run -- --task simple-maze
+```
+
+That command writes:
+
+- a JSON run artifact to `results/pathfinding/runs/`
+- an SVG visualization to `results/pathfinding/visualizations/`
+
+The starter maze uses:
+
+- `#` for walls
+- `.` for open cells
+- `S` for the start
+- `G` for the goal
+
+The generated ASCII view overlays the solved path with `*`, and the SVG shows the same route visually.
 
 ## Portkey
 
@@ -73,3 +98,5 @@ It exposes the same underlying information via two tool surfaces:
 - `high-level`: `find_project_manager`
 
 This is intentionally simple. The point is to establish the evaluation harness, logging, and task/toolset separation before you add richer environments and larger experiment matrices.
+
+The maze baseline follows the same principle: start with a deterministic environment and a known-good solver before layering in agent-controlled tool abstractions.
