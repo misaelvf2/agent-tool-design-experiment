@@ -180,6 +180,7 @@ Properties of the initial implementation:
 - the agent can write scripts or intermediate artifacts
 - the agent can run arbitrary shell commands inside a per-run workspace
 - the agent is not given any maze-specific planning primitive or heuristic API
+- for long solutions, the agent may write the final path JSON to a workspace file and answer with `PATH_FILE:<relative path>`
 
 Properties:
 

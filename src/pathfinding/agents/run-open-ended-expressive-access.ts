@@ -8,7 +8,12 @@ import type { ToolCallRecord, UsageTotals } from "../../types.js";
 import {
   OpenEndedExpressiveMazeWorkspace
 } from "../environments/open-ended-expressive-access.js";
-import { parsePathAnswer, validateMazePath } from "../lib/path-answer.js";
+import {
+  extractPathAnswerFileReference,
+  parsePathAnswer,
+  PATH_FILE_PREFIX,
+  validateMazePath
+} from "../lib/path-answer.js";
 import { renderMazeWithPathAscii } from "../render/ascii.js";
 import { renderMazeWithPathSvg } from "../render/svg.js";
 import { buildOpenEndedExpressiveMazeTools } from "../tools/open-ended-expressive-access.js";
@@ -64,6 +69,20 @@ function countWalkableCells(grid: string[]): number {
   return grid.reduce((total, row) => total + row.split("").filter((cell) => cell !== "#").length, 0);
 }
 
+async function resolvePathAnswerText(
+  workspace: OpenEndedExpressiveMazeWorkspace,
+  answerText: string
+): Promise<string> {
+  const pathFile = extractPathAnswerFileReference(answerText);
+
+  if (!pathFile) {
+    return answerText;
+  }
+
+  const result = await workspace.readFullFile(pathFile);
+  return result.content;
+}
+
 export async function runOpenEndedExpressiveMazeTask(input: {
   provider: string;
   modelId: string;
@@ -89,7 +108,8 @@ export async function runOpenEndedExpressiveMazeTask(input: {
         "You are solving a maze pathfinding task using an open-ended workspace.",
         "You can inspect files, write code or scripts, and run bash commands inside the workspace.",
         "The workspace already contains README.txt, maze.txt, and maze.json.",
-        "Use the tools however you want, but your final answer must be either exactly FAILED or a JSON object of the form {\"path\":[{\"x\":1,\"y\":1}, ...]} with no markdown fences.",
+        `Use the tools however you want, but your final answer must be exactly FAILED, a JSON object of the form {"path":[{"x":1,"y":1}, ...]}, or ${PATH_FILE_PREFIX}<relative path> where that file contains the JSON object.`,
+        `For long solutions, prefer writing a file such as path.json and replying with ${PATH_FILE_PREFIX}path.json.`,
         "The path must include both the start and goal cells."
       ].join(" "),
       model: resolveModel(input.provider, input.modelId),
@@ -120,8 +140,7 @@ export async function runOpenEndedExpressiveMazeTask(input: {
   try {
     await agent.prompt(
       [
-        `Maze task: ${input.task.title}.`,
-        input.task.description,
+        "Find a valid route from the start cell to the goal cell.",
         `You have ${timeoutMs} milliseconds of wall-clock time to finish.`,
         "Inspect the workspace, solve the maze, and return the final path JSON now."
       ].join(" ")
@@ -140,7 +159,8 @@ export async function runOpenEndedExpressiveMazeTask(input: {
 
   if (actualAnswer && actualAnswer !== "FAILED") {
     try {
-      const parsed = parsePathAnswer(actualAnswer);
+      const pathAnswerText = await resolvePathAnswerText(workspace, actualAnswer);
+      const parsed = parsePathAnswer(pathAnswerText);
 
       if (parsed) {
         trajectory = parsed.path;

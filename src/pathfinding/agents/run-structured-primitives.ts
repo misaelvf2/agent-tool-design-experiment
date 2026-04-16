@@ -111,8 +111,7 @@ export async function runStructuredPrimitiveMazeTask(input: {
   try {
     await agent.prompt(
       [
-        `Maze task: ${input.task.title}.`,
-        input.task.description,
+        "Find a valid route from the start cell to the goal cell.",
         `You may use at most ${environment.maxMoveCount} move attempts.`,
         `You have ${timeoutMs} milliseconds of wall-clock time to finish.`,
         "Start navigating now."

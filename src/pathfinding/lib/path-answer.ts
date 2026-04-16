@@ -5,6 +5,8 @@ interface ParsedPathPayload {
   path: GridPoint[];
 }
 
+export const PATH_FILE_PREFIX = "PATH_FILE:";
+
 export interface MazePathValidationResult {
   valid: boolean;
   path: GridPoint[];
@@ -30,6 +32,17 @@ function normalizeJsonText(text: string): string {
   }
 
   return trimmed;
+}
+
+export function extractPathAnswerFileReference(text: string): string | null {
+  const normalized = normalizeJsonText(text);
+
+  if (!normalized.startsWith(PATH_FILE_PREFIX)) {
+    return null;
+  }
+
+  const relativePath = normalized.slice(PATH_FILE_PREFIX.length).trim();
+  return relativePath ? relativePath : null;
 }
 
 export function parsePathAnswer(text: string): ParsedPathPayload | null {

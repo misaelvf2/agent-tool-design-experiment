@@ -3,8 +3,7 @@ import type { MazeTask } from "../types.js";
 export const branchingMazeTask: MazeTask = {
   id: "branching-maze",
   title: "Branching Maze",
-  description:
-    "A larger maze with multiple branches and dead ends. Local observations alone are less sufficient for choosing the correct route.",
+  description: "A hand-authored 2D maze with multiple branches, dead ends, a start cell, and a goal cell.",
   grid: [
     "#################",
     "#S..#...........#",

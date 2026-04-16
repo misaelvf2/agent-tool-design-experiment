@@ -67,9 +67,6 @@ export class OpenEndedExpressiveMazeWorkspace {
       path.join(this.workspacePath, "maze.json"),
       `${JSON.stringify(
         {
-          id: task.id,
-          title: task.title,
-          description: task.description,
           grid: task.grid,
           start: this.maze.start,
           goal: this.maze.goal
@@ -100,6 +97,16 @@ export class OpenEndedExpressiveMazeWorkspace {
     return {
       path: path.relative(this.workspacePath, resolvedPath) || ".",
       content: truncate(content)
+    };
+  }
+
+  async readFullFile(relativePath: string): Promise<{ path: string; content: string }> {
+    const resolvedPath = this.resolvePath(relativePath);
+    const content = await readFile(resolvedPath, "utf8");
+
+    return {
+      path: path.relative(this.workspacePath, resolvedPath) || ".",
+      content
     };
   }
 

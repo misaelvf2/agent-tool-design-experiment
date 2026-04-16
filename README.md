@@ -87,6 +87,11 @@ The expressive condition exposes:
 - `write_file(path, content)`
 - `run_bash(command)`
 
+For long maze solutions, the expressive runner also accepts a file reference in the final answer:
+
+- inline JSON: `{"path":[{"x":1,"y":1}, ...]}`
+- or `PATH_FILE:path.json` if the workspace file contains that JSON
+
 The runner records the agent's traversal and writes both a JSON artifact and an SVG visualization under `results/pathfinding/`.
 It uses a 10-second wall-clock timeout by default; override with `--timeout-ms` if needed.
 
