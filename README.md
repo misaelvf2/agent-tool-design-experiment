@@ -1,8 +1,68 @@
 # Agent Tool Abstraction Experiments
 
-Experiment harness for evaluating how the abstraction level of tools exposed to an agent affects task performance.
+Experiment harness for studying how agent performance changes as tool access moves along an `expressiveness` vs `tractability` tradeoff.
 
-This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mono/tree/main/packages/agent) as the agent runtime and is structured as an application repo for running reproducible experiments, not as a publishable npm package.
+This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mono/tree/main/packages/agent) as the agent runtime. It is a private application repo for running experiments and sharing methodology and results, not a publishable npm package.
+
+## Status
+
+This repo is currently a `work in progress`.
+
+The pathfinding track is already producing interesting preliminary results, but the setup still has important limitations:
+
+- no real sandboxing for the expressive condition
+- possible workspace / environment leakage
+- single-model, single-provider, mostly single-run comparisons
+- remaining confounders around timeout budgets and tool-surface asymmetry
+
+So the current results are useful as early evidence, not as a definitive write-up.
+
+The most up-to-date benchmark note is:
+
+- [docs/pathfinding-benchmark-2026-04-16.md](docs/pathfinding-benchmark-2026-04-16.md)
+
+The current design note is:
+
+- [docs/pathfinding-design.md](docs/pathfinding-design.md)
+
+## Thesis
+
+The working thesis is that agent performance is shaped by a tradeoff between:
+
+- `expressiveness`: how much the agent can directly do, build, or delegate
+- `tractability`: how constrained and search-friendly the interface is
+
+The current pathfinding conditions are organized around that tradeoff:
+
+- `structured-primitives`
+  - low expressiveness, high tractability
+  - `look_around()`, `move(direction)`
+- `structured-planning-aids`
+  - slightly more expressive, still highly tractable
+  - adds `get_current_position()` and `get_local_map(radius)`
+- `algorithm-shaped-interface`
+  - medium expressiveness, medium tractability
+  - exposes neighbors, heuristic distance estimates, and adjacent moves
+- `open-ended-expressive-access`
+  - high expressiveness, low tractability
+  - lets the agent inspect files, write code, and execute commands in a workspace
+- separate `a-star` solver baseline
+  - deterministic non-agent reference point
+
+The question is not just “do higher-level tools help?” It is whether performance improves or degrades as expressive freedom and interface structure are traded against each other.
+
+## Current Results
+
+On the current medium and large branching mazes:
+
+- `structured-primitives`, `structured-planning-aids`, and `algorithm-shaped-interface` all timed out at `60s`
+- `open-ended-expressive-access` succeeded on both mazes
+- in the successful expressive runs, the agent externalized search into deterministic code
+- those expressive runs matched the A* baseline path length on both mazes
+
+See the benchmark note for the table, SVGs, and caveats:
+
+- [docs/pathfinding-benchmark-2026-04-16.md](docs/pathfinding-benchmark-2026-04-16.md)
 
 ## Quick Start
 
@@ -12,94 +72,97 @@ This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mo
    npm install
    ```
 
-2. Copy `.env.example` to `.env` and set the provider key you want to use.
+2. Copy `.env.example` to `.env` and set your provider key.
 
-3. List the built-in starter tasks:
+3. List the available tasks:
 
    ```bash
    npm run list:tasks
    npm run list:mazes
    ```
 
-4. Run the initial toy experiment:
+## Pathfinding
 
-   ```bash
-   npm run eval -- --task atlas-manager --toolset low-level
-   npm run eval -- --task atlas-manager --toolset high-level
-   ```
+Maze symbols:
 
-Each run writes a JSON artifact to `results/runs/`.
+- `#` wall
+- `.` open cell
+- `S` start
+- `G` goal
 
-## Pathfinding Baseline
+Available maze tasks right now:
 
-The repo also includes a parallel pathfinding track centered on 2D mazes. This is separate from the current agent harness and starts with a deterministic A* baseline plus visualization artifacts.
+- `simple-maze`
+- `branching-maze`
+- `branching-maze-large`
+- `heuristic-maze`
 
-Run the starter maze baseline:
-
-```bash
-npm run maze:run -- --task simple-maze
-```
-
-That command writes:
-
-- a JSON run artifact to `results/pathfinding/runs/`
-- an SVG visualization to `results/pathfinding/visualizations/`
-
-The starter maze uses:
-
-- `#` for walls
-- `.` for open cells
-- `S` for the start
-- `G` for the goal
-
-The generated ASCII view overlays the solved path with `*`, and the SVG shows the same route visually.
-
-The first agent-side maze condition is also scaffolded:
+Run the deterministic baseline:
 
 ```bash
-npm run maze:eval:primitives -- --task simple-maze
-npm run maze:eval:planning-aids -- --task simple-maze
-npm run maze:eval:algorithm-shaped -- --task simple-maze
-npm run maze:eval:expressive -- --task simple-maze
+npm run maze:run -- --task branching-maze
+npm run maze:run -- --task branching-maze-large
 ```
 
-The primitive condition exposes only:
+Run the agent conditions:
+
+```bash
+npm run maze:eval:primitives -- --task branching-maze --timeout-ms 60000
+npm run maze:eval:planning-aids -- --task branching-maze --timeout-ms 60000
+npm run maze:eval:algorithm-shaped -- --task branching-maze --timeout-ms 60000
+npm run maze:eval:expressive -- --task branching-maze --timeout-ms 60000
+```
+
+Each run writes artifacts under `results/pathfinding/`, including:
+
+- JSON run artifacts
+- ASCII path overlays in the run JSON
+- SVG visualizations
+
+### Condition Summary
+
+`structured-primitives`
 
 - `look_around()`
 - `move(direction)`
 
-The planning-aids condition adds:
+`structured-planning-aids`
 
+- `look_around()`
+- `move(direction)`
 - `get_current_position()`
 - `get_local_map(radius)`
 
-The algorithm-shaped condition exposes:
+`algorithm-shaped-interface`
 
 - `get_current_position()`
 - `get_reachable_neighbors(position)`
 - `estimate_distance_to_goal(position)`
 - `move_to(position)`
 
-The expressive condition exposes:
+`open-ended-expressive-access`
 
 - `list_files(path?)`
 - `read_file(path)`
 - `write_file(path, content)`
 - `run_bash(command)`
 
-For long maze solutions, the expressive runner also accepts a file reference in the final answer:
+The expressive runner currently seeds a per-run workspace with:
+
+- `maze.json`
+- `maze.txt`
+- `README.txt`
+
+For long solutions, the expressive runner accepts either:
 
 - inline JSON: `{"path":[{"x":1,"y":1}, ...]}`
-- or `PATH_FILE:path.json` if the workspace file contains that JSON
-
-The runner records the agent's traversal and writes both a JSON artifact and an SVG visualization under `results/pathfinding/`.
-It uses a 10-second wall-clock timeout by default; override with `--timeout-ms` if needed.
+- file reference: `PATH_FILE:path.json`
 
 ## Portkey
 
-The harness can use Portkey as an OpenAI-compatible backend.
+The current agent runs have been using Portkey with the OpenAI Responses-compatible path.
 
-Set these environment variables:
+Set:
 
 ```bash
 PORTKEY_API_KEY=your-portkey-key
@@ -108,36 +171,39 @@ AGENT_PROVIDER=portkey
 AGENT_MODEL=@openai-avra/gpt-5.2
 ```
 
-Then run:
+Then run one of the maze eval commands above.
+
+Implementation detail: Portkey is wired in as a custom `pi-ai` model object using the existing `openai-responses` adapter, so the `pi-agent-core` loop itself stays unchanged.
+
+## Other Track
+
+The repo still contains the earlier toy document-retrieval task:
+
+- `atlas-manager`
+
+Run it with:
 
 ```bash
 npm run eval -- --task atlas-manager --toolset low-level
+npm run eval -- --task atlas-manager --toolset high-level
 ```
 
-Implementation detail: Portkey is wired in as a custom `pi-ai` model object using the existing `openai-responses` adapter. That keeps the `pi-agent-core` loop unchanged while aligning the repo with the newer Responses API that Portkey documents.
+This track is mainly useful as a small vertical slice for the harness. The pathfinding experiments are currently the more interesting part of the repo.
 
 ## Repo Shape
 
-- `src/agents/`: pi-agent-core setup and run orchestration
-- `src/cli/`: command-line entrypoints
-- `src/eval/`: scoring and result serialization
-- `src/tasks/`: benchmark task definitions
-- `src/tools/`: tool variants with different abstraction levels
-- `configs/`: experiment matrix configs
-- `docs/`: methodology notes
-- `results/`: generated run artifacts
+- `src/agents/` pi-agent-core setup and orchestration
+- `src/cli/` command-line entrypoints
+- `src/pathfinding/` mazes, solvers, tool regimes, renderers, and runners
+- `src/tasks/` non-maze benchmark tasks
+- `docs/` design notes and benchmark writeups
+- `results/` generated artifacts
 
-## Starter Experiment
+## Current Limitations
 
-The initial vertical slice contains one deterministic benchmark task:
+- The expressive condition is not properly sandboxed yet.
+- The expressive workspace still contains auxiliary files, which can introduce confounders.
+- The current benchmark note should be read as preliminary.
+- The current maze suite is still small.
 
-- `atlas-manager`: answer who manages Project Atlas
-
-It exposes the same underlying information via two tool surfaces:
-
-- `low-level`: `list_documents` and `read_document`
-- `high-level`: `find_project_manager`
-
-This is intentionally simple. The point is to establish the evaluation harness, logging, and task/toolset separation before you add richer environments and larger experiment matrices.
-
-The maze baseline follows the same principle: start with a deterministic environment and a known-good solver before layering in agent-controlled tool abstractions.
+That is also why the benchmark note is explicit about limitations and remaining confounders instead of pretending the experiment is already clean.
