@@ -1,0 +1,7 @@
+{
+  "provider": "openai",
+  "model": "gpt-5-mini",
+  "taskIds": ["atlas-manager"],
+  "toolsetIds": ["low-level", "high-level"],
+  "outputDir": "results/runs"
+}

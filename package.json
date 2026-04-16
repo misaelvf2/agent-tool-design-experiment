@@ -1,0 +1,37 @@
+{
+  "name": "agent-tool-abstraction-experiments",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Experiment harness for studying how tool abstraction levels affect agent performance.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "eval": "node --import tsx src/cli/run-experiment.ts",
+    "list:tasks": "node --import tsx src/cli/list-tasks.ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "agent",
+    "evaluation",
+    "tools",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@mariozechner/pi-agent-core": "^0.67.4",
+    "@mariozechner/pi-ai": "^0.67.4",
+    "@sinclair/typebox": "^0.34.49",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.4"
+  }
+}
