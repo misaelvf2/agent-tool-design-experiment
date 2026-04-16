@@ -1,8 +1,9 @@
 import { Agent, type AgentMessage } from "@mariozechner/pi-agent-core";
-import { getModel } from "@mariozechner/pi-ai";
 import type { AssistantMessage, Usage } from "@mariozechner/pi-ai";
 import { buildToolset } from "../tools/knowledge-base.js";
 import { isExactMatch } from "../eval/score.js";
+import { getApiKeyForProvider } from "../lib/env.js";
+import { resolveModel } from "../lib/model.js";
 import type { ExperimentRunResult, RunTaskInput, ToolCallRecord, UsageTotals } from "../types.js";
 
 function sumUsage(total: UsageTotals, usage: Usage): UsageTotals {
@@ -65,10 +66,11 @@ export async function runTask(input: RunTaskInput): Promise<ExperimentRunResult>
         "Use tools when they help.",
         "Answer with only the requested final answer and no extra words."
       ].join(" "),
-      model: getModel(input.provider as never, input.modelId as never),
+      model: resolveModel(input.provider, input.modelId),
       thinkingLevel: "minimal",
       tools: toolset.tools
-    }
+    },
+    getApiKey: (provider) => getApiKeyForProvider(provider)
   });
 
   agent.subscribe((event) => {

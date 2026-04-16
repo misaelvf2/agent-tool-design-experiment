@@ -90,7 +90,7 @@ async function main(): Promise<void> {
   }
 
   const provider = args.provider ?? getProvider();
-  const modelId = args.modelId ?? getModelId();
+  const modelId = args.modelId ?? getModelId(provider);
   const taskId = args.taskId ?? "atlas-manager";
   const toolsetId = args.toolsetId ?? "low-level";
 

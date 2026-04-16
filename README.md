@@ -29,6 +29,27 @@ This repo uses [`@mariozechner/pi-agent-core`](https://github.com/badlogic/pi-mo
 
 Each run writes a JSON artifact to `results/runs/`.
 
+## Portkey
+
+The harness can use Portkey as an OpenAI-compatible backend.
+
+Set these environment variables:
+
+```bash
+PORTKEY_API_KEY=your-portkey-key
+PORTKEY_BASE_URL=https://aigateway.jhuapl.edu/v1
+AGENT_PROVIDER=portkey
+AGENT_MODEL=@openai-avra/gpt-5.2
+```
+
+Then run:
+
+```bash
+npm run eval -- --task atlas-manager --toolset low-level
+```
+
+Implementation detail: Portkey is wired in as a custom `pi-ai` model object using the existing `openai-completions` adapter, not as a separate transport stack. That keeps the `pi-agent-core` loop unchanged while letting this repo target your gateway URL and API key.
+
 ## Repo Shape
 
 - `src/agents/`: pi-agent-core setup and run orchestration
