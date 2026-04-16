@@ -2,3 +2,9 @@ node_modules/
 dist/
 .env
 results/runs/
+results/pathfinding/agent-runs/
+results/pathfinding/agent-visualizations/
+results/pathfinding/runs/
+results/pathfinding/visualizations/
+!results/.gitkeep
+!results/pathfinding/.gitkeep

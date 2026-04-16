@@ -3,6 +3,10 @@ export interface GridPoint {
   y: number;
 }
 
+export type Direction = "north" | "east" | "south" | "west";
+
+export type AdjacentCellKind = "wall" | "open" | "goal";
+
 export interface MazeTask {
   id: string;
   title: string;
@@ -26,6 +30,20 @@ export interface MazePathfindingResult {
   pathCost: number | null;
 }
 
+export interface MazeObservation {
+  north: AdjacentCellKind;
+  east: AdjacentCellKind;
+  south: AdjacentCellKind;
+  west: AdjacentCellKind;
+}
+
+export interface MazeMoveOutcome {
+  attemptedDirection: Direction;
+  moved: boolean;
+  goalReached: boolean;
+  observation: MazeObservation;
+}
+
 export interface MazeBaselineRunResult {
   runId: string;
   timestamp: string;
@@ -40,6 +58,28 @@ export interface MazeBaselineRunResult {
   start: GridPoint;
   goal: GridPoint;
   path: GridPoint[];
+  asciiVisualization: string;
+  svgPath: string;
+}
+
+export interface MazeAgentRunResult {
+  runId: string;
+  timestamp: string;
+  provider: string;
+  model: string;
+  taskId: string;
+  conditionId: "structured-primitives";
+  success: boolean;
+  actualAnswer: string;
+  errorMessage?: string;
+  timedOut: boolean;
+  durationMs: number;
+  timeoutMs: number;
+  goalReached: boolean;
+  moveCount: number;
+  maxMoveCount: number;
+  maze: string[];
+  trajectory: GridPoint[];
   asciiVisualization: string;
   svgPath: string;
 }

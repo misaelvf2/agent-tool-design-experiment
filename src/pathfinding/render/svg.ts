@@ -23,6 +23,7 @@ export function renderMazeWithPathSvg(maze: ParsedMaze, path: GridPoint[], title
   const width = PADDING * 2 + maze.width * CELL_SIZE;
   const height = PADDING * 2 + maze.height * CELL_SIZE;
   const cells: string[] = [];
+  const pathSegments: string[] = [];
 
   for (let y = 0; y < maze.height; y += 1) {
     for (let x = 0; x < maze.width; x += 1) {
@@ -43,8 +44,17 @@ export function renderMazeWithPathSvg(maze: ParsedMaze, path: GridPoint[], title
             const pixel = toPixel(point);
             return `${pixel.x},${pixel.y}`;
           })
-          .join(" ")}" />`
+          .join(" ")}" opacity="0.35" />`
       : "";
+
+  for (let index = 0; index < path.length - 1; index += 1) {
+    const start = toPixel(path[index]!);
+    const end = toPixel(path[index + 1]!);
+
+    pathSegments.push(
+      `<line x1="${start.x}" y1="${start.y}" x2="${end.x}" y2="${end.y}" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" marker-end="url(#path-arrow)" />`
+    );
+  }
 
   const start = toPixel(maze.start);
   const goal = toPixel(maze.goal);
@@ -52,9 +62,15 @@ export function renderMazeWithPathSvg(maze: ParsedMaze, path: GridPoint[], title
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title">`,
     `<title>${escapeXml(title)}</title>`,
+    '<defs>',
+    '<marker id="path-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">',
+    '<path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8" />',
+    "</marker>",
+    "</defs>",
     `<rect width="${width}" height="${height}" fill="#e2e8f0" />`,
     ...cells,
     pathPolyline,
+    ...pathSegments,
     `<circle cx="${start.x}" cy="${start.y}" r="10" fill="#16a34a" />`,
     `<circle cx="${goal.x}" cy="${goal.y}" r="10" fill="#dc2626" />`,
     "</svg>"

@@ -13,6 +13,7 @@
     "eval": "node --import tsx src/cli/run-experiment.ts",
     "list:tasks": "node --import tsx src/cli/list-tasks.ts",
     "maze:run": "node --import tsx src/cli/run-maze-baseline.ts",
+    "maze:eval:primitives": "node --import tsx src/cli/run-maze-structured-primitives.ts",
     "list:mazes": "node --import tsx src/cli/list-maze-tasks.ts",
     "test": "vitest run"
   },

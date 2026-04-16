@@ -54,6 +54,20 @@ The starter maze uses:
 
 The generated ASCII view overlays the solved path with `*`, and the SVG shows the same route visually.
 
+The first agent-side maze condition is also scaffolded:
+
+```bash
+npm run maze:eval:primitives -- --task simple-maze
+```
+
+That condition exposes only:
+
+- `look_around()`
+- `move(direction)`
+
+The runner records the agent's traversal and writes both a JSON artifact and an SVG visualization under `results/pathfinding/`.
+It uses a 10-second wall-clock timeout by default; override with `--timeout-ms` if needed.
+
 ## Portkey
 
 The harness can use Portkey as an OpenAI-compatible backend.
