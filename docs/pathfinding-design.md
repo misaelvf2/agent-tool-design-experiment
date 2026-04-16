@@ -161,11 +161,25 @@ Properties:
 
 This is the high-expressiveness, low-tractability condition.
 
-Candidate tools:
+Initial tool surface:
 
-- `bash`
-- file system access
-- the ability to write and run code
+- `list_files(path?)`
+- `read_file(path)`
+- `write_file(path, content)`
+- `run_bash(command)`
+
+Initial workspace contents:
+
+- `maze.json`
+- `maze.txt`
+- `README.txt`
+
+Properties of the initial implementation:
+
+- the agent can inspect task files
+- the agent can write scripts or intermediate artifacts
+- the agent can run arbitrary shell commands inside a per-run workspace
+- the agent is not given any maze-specific planning primitive or heuristic API
 
 Properties:
 

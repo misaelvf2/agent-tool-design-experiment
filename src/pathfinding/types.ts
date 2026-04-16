@@ -90,10 +90,12 @@ export interface MazeAgentRunResult {
   conditionId:
     | "structured-primitives"
     | "structured-planning-aids"
-    | "algorithm-shaped-interface";
+    | "algorithm-shaped-interface"
+    | "open-ended-expressive-access";
   success: boolean;
   actualAnswer: string;
   errorMessage?: string;
+  pathValidationError?: string;
   timedOut: boolean;
   durationMs: number;
   timeoutMs: number;
@@ -104,4 +106,5 @@ export interface MazeAgentRunResult {
   trajectory: GridPoint[];
   asciiVisualization: string;
   svgPath: string;
+  workspacePath?: string;
 }

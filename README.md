@@ -60,6 +60,7 @@ The first agent-side maze condition is also scaffolded:
 npm run maze:eval:primitives -- --task simple-maze
 npm run maze:eval:planning-aids -- --task simple-maze
 npm run maze:eval:algorithm-shaped -- --task simple-maze
+npm run maze:eval:expressive -- --task simple-maze
 ```
 
 The primitive condition exposes only:
@@ -78,6 +79,13 @@ The algorithm-shaped condition exposes:
 - `get_reachable_neighbors(position)`
 - `estimate_distance_to_goal(position)`
 - `move_to(position)`
+
+The expressive condition exposes:
+
+- `list_files(path?)`
+- `read_file(path)`
+- `write_file(path, content)`
+- `run_bash(command)`
 
 The runner records the agent's traversal and writes both a JSON artifact and an SVG visualization under `results/pathfinding/`.
 It uses a 10-second wall-clock timeout by default; override with `--timeout-ms` if needed.

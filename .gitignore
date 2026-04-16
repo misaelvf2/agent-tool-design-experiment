@@ -6,5 +6,6 @@ results/pathfinding/agent-runs/
 results/pathfinding/agent-visualizations/
 results/pathfinding/runs/
 results/pathfinding/visualizations/
+results/pathfinding/workspaces/
 !results/.gitkeep
 !results/pathfinding/.gitkeep
