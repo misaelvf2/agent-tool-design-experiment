@@ -80,39 +80,39 @@ Metric notes:
 
 ## Representative Visuals
 
-These SVGs are local generated artifacts under `results/pathfinding/`. They are useful for understanding behavior, but they are not currently committed as repo assets.
+These SVGs are checked into `docs/assets/pathfinding-benchmark-2026-04-16/` so this document renders correctly outside the local workspace state.
 
 ### Medium Maze
 
 `A* baseline`
 
-![Medium A* Baseline](../results/pathfinding/visualizations/branching-maze-a-star-1776376528320.svg)
+![Medium A* Baseline](assets/pathfinding-benchmark-2026-04-16/medium-a-star.svg)
 
 `Structured primitives`
 
-![Medium Structured Primitives](../results/pathfinding/agent-visualizations/branching-maze-structured-primitives-1776376558950.svg)
+![Medium Structured Primitives](assets/pathfinding-benchmark-2026-04-16/medium-structured-primitives.svg)
 
 `Algorithm-shaped interface`
 
-![Medium Algorithm-Shaped Interface](../results/pathfinding/agent-visualizations/branching-maze-algorithm-shaped-interface-1776376680101.svg)
+![Medium Algorithm-Shaped Interface](assets/pathfinding-benchmark-2026-04-16/medium-algorithm-shaped.svg)
 
 `Open-ended expressive access`
 
-![Medium Open-Ended Expressive Access](../results/pathfinding/agent-visualizations/branching-maze-open-ended-expressive-access-1776376740699.svg)
+![Medium Open-Ended Expressive Access](assets/pathfinding-benchmark-2026-04-16/medium-expressive.svg)
 
 ### Large Maze
 
 `A* baseline`
 
-![Large A* Baseline](../results/pathfinding/visualizations/branching-maze-large-a-star-1776376528320.svg)
+![Large A* Baseline](assets/pathfinding-benchmark-2026-04-16/large-a-star.svg)
 
 `Structured primitives`
 
-![Large Structured Primitives](../results/pathfinding/agent-visualizations/branching-maze-large-structured-primitives-1776376757053.svg)
+![Large Structured Primitives](assets/pathfinding-benchmark-2026-04-16/large-structured-primitives.svg)
 
 `Open-ended expressive access`
 
-![Large Open-Ended Expressive Access](../results/pathfinding/agent-visualizations/branching-maze-large-open-ended-expressive-access-1776376938720.svg)
+![Large Open-Ended Expressive Access](assets/pathfinding-benchmark-2026-04-16/large-expressive.svg)
 
 ## What The Runs Suggest
 
