@@ -55,6 +55,7 @@ function getLastAssistantMessage(messages: AgentMessage[]): AssistantMessage | u
 export async function runTask(input: RunTaskInput): Promise<ExperimentRunResult> {
   const startedAt = Date.now();
   const timestamp = new Date(startedAt).toISOString();
+  const runId = `${input.task.id}-${input.toolsetId}-${startedAt}`;
   const toolset = buildToolset(input.toolsetId, input.task.documents);
   const toolCalls: ToolCallRecord[] = [];
   let usage = emptyUsageTotals();
@@ -91,9 +92,10 @@ export async function runTask(input: RunTaskInput): Promise<ExperimentRunResult>
   const finishedAt = Date.now();
   const messages = [...agent.state.messages];
   const actualAnswer = extractAssistantText(getLastAssistantMessage(messages));
+  const errorMessage = agent.state.errorMessage;
 
   return {
-    runId: `${input.task.id}-${input.toolsetId}-${startedAt}`,
+    runId,
     timestamp,
     provider: input.provider,
     model: input.modelId,
@@ -102,7 +104,8 @@ export async function runTask(input: RunTaskInput): Promise<ExperimentRunResult>
     prompt: input.task.prompt,
     expectedAnswer: input.task.expectedAnswer,
     actualAnswer,
-    success: isExactMatch(input.task.expectedAnswer, actualAnswer),
+    success: !errorMessage && isExactMatch(input.task.expectedAnswer, actualAnswer),
+    errorMessage,
     durationMs: finishedAt - startedAt,
     toolCalls,
     usage,

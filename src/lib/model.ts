@@ -1,11 +1,11 @@
 import { getModel, getProviders, type Model } from "@mariozechner/pi-ai";
 import { getPortkeyBaseUrl } from "./env.js";
 
-function buildPortkeyModel(modelId: string): Model<"openai-completions"> {
+function buildPortkeyModel(modelId: string): Model<"openai-responses"> {
   return {
     id: modelId,
     name: modelId,
-    api: "openai-completions",
+    api: "openai-responses",
     provider: "portkey",
     baseUrl: getPortkeyBaseUrl(),
     reasoning: false,
@@ -17,14 +17,7 @@ function buildPortkeyModel(modelId: string): Model<"openai-completions"> {
       cacheWrite: 0
     },
     contextWindow: 200000,
-    maxTokens: 4096,
-    compat: {
-      maxTokensField: "max_completion_tokens",
-      supportsDeveloperRole: false,
-      supportsReasoningEffort: false,
-      supportsUsageInStreaming: false,
-      supportsStrictMode: false
-    }
+    maxTokens: 4096
   };
 }
 

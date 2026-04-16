@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({ override: true });
 
 const providerEnvVars: Record<string, string> = {
   anthropic: "ANTHROPIC_API_KEY",

@@ -49,6 +49,7 @@ export interface ExperimentRunResult {
   expectedAnswer: string;
   actualAnswer: string;
   success: boolean;
+  errorMessage?: string;
   durationMs: number;
   toolCalls: ToolCallRecord[];
   usage: UsageTotals;

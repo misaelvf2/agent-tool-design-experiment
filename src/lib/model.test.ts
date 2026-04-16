@@ -13,18 +13,15 @@ describe("resolveModel", () => {
     process.env.PORTKEY_BASE_URL = originalPortkeyBaseUrl;
   });
 
-  it("builds a Portkey-backed OpenAI-compatible model", () => {
+  it("builds a Portkey-backed Responses API model", () => {
     process.env.PORTKEY_BASE_URL = "https://example-portkey.test/v1";
 
     const model = resolveModel("portkey", "@openai-avra/gpt-5.2");
 
     expect(model.provider).toBe("portkey");
-    expect(model.api).toBe("openai-completions");
+    expect(model.api).toBe("openai-responses");
     expect(model.baseUrl).toBe("https://example-portkey.test/v1");
     expect(model.id).toBe("@openai-avra/gpt-5.2");
-    expect(model.compat).toMatchObject({
-      maxTokensField: "max_completion_tokens",
-      supportsReasoningEffort: false
-    });
+    expect(model.compat).toBeUndefined();
   });
 });

@@ -48,7 +48,7 @@ Then run:
 npm run eval -- --task atlas-manager --toolset low-level
 ```
 
-Implementation detail: Portkey is wired in as a custom `pi-ai` model object using the existing `openai-completions` adapter, not as a separate transport stack. That keeps the `pi-agent-core` loop unchanged while letting this repo target your gateway URL and API key.
+Implementation detail: Portkey is wired in as a custom `pi-ai` model object using the existing `openai-responses` adapter. That keeps the `pi-agent-core` loop unchanged while aligning the repo with the newer Responses API that Portkey documents.
 
 ## Repo Shape
 
