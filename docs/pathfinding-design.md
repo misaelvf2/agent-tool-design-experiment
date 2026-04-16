@@ -73,18 +73,46 @@ This is the cleanest analogue of a classic low-level control setting.
 
 This is the middle condition.
 
-Candidate tools:
+Initial tool surface:
 
+- `move(direction)`
+- `look_around()`
 - `get_current_position()`
 - `get_local_map(radius)`
-- `get_reachable_neighbors(position)`
-- `estimate_direction_to_goal()`
+
+`get_current_position()` semantics in the initial condition:
+
+- it returns the agent's absolute grid coordinates as `{ "x": number, "y": number }`
+- this removes the need for the agent to maintain its own dead-reckoned position estimate
+
+`get_local_map(radius)` semantics in the initial condition:
+
+- it returns a square local patch centered on the agent's current position
+- the patch includes all cells within the requested Manhattan-independent radius in both axes
+- out-of-bounds cells are rendered as walls
+- the agent's current cell is marked as `A`
+- other cells use the underlying maze symbols: `#`, `.`, `S`, `G`
+
+Example for `radius = 1`:
+
+```json
+{
+  "radius": 1,
+  "topLeft": { "x": 4, "y": 6 },
+  "rows": [
+    "###",
+    "#A.",
+    "..G"
+  ]
+}
+```
 
 Properties:
 
 - the agent still performs planning
-- the environment interface is more informative and compresses some search burden
+- the environment interface is more informative and compresses bookkeeping and local search burden
 - the tool surface remains structured rather than open-ended
+- the agent is not given a full-maze solver or a complete global map
 
 This condition is important because it avoids the false binary of:
 

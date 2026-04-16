@@ -58,12 +58,18 @@ The first agent-side maze condition is also scaffolded:
 
 ```bash
 npm run maze:eval:primitives -- --task simple-maze
+npm run maze:eval:planning-aids -- --task simple-maze
 ```
 
-That condition exposes only:
+The primitive condition exposes only:
 
 - `look_around()`
 - `move(direction)`
+
+The planning-aids condition adds:
+
+- `get_current_position()`
+- `get_local_map(radius)`
 
 The runner records the agent's traversal and writes both a JSON artifact and an SVG visualization under `results/pathfinding/`.
 It uses a 10-second wall-clock timeout by default; override with `--timeout-ms` if needed.

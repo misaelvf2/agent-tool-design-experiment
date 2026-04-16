@@ -44,6 +44,12 @@ export interface MazeMoveOutcome {
   observation: MazeObservation;
 }
 
+export interface MazeLocalMapView {
+  radius: number;
+  topLeft: GridPoint;
+  rows: string[];
+}
+
 export interface MazeBaselineRunResult {
   runId: string;
   timestamp: string;
@@ -68,7 +74,7 @@ export interface MazeAgentRunResult {
   provider: string;
   model: string;
   taskId: string;
-  conditionId: "structured-primitives";
+  conditionId: "structured-primitives" | "structured-planning-aids";
   success: boolean;
   actualAnswer: string;
   errorMessage?: string;
